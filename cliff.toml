@@ -1,0 +1,32 @@
+[changelog]
+header = ""
+body = """## Changes
+{% for entry in commits | commit_groups(groups=commit_parsers_groups) %}
+### {{ entry.group }}
+
+{% for commit in entry.commits -%}
+- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{% if commit.breaking %}**breaking:** {% endif %}{{ commit.message }} ({{ commit.id | truncate(length=7, end="") }})
+{% endfor -%}
+{% endfor %}
+{%- if previous.version %}
+**Full Changelog**: https://github.com/xueelf/dsh-plugin-meter/compare/{{ previous.version }}...{{ version }}
+{%- endif %}
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+commit_parsers = [
+  { message = "^feat", group = "Features" },
+  { message = "^fix", group = "Bug Fixes" },
+  { message = "^docs", group = "Documentation" },
+  { message = "^style", group = "Styles" },
+  { message = "^refactor", group = "Code Refactoring" },
+  { message = "^perf", group = "Performance Improvements" },
+  { message = "^test", group = "Tests" },
+  { message = "^build", group = "Builds" },
+  { message = "^ci", group = "Continuous Integrations" },
+  { message = "^chore", group = "Chores" },
+  { message = "^revert", group = "Reverts" },
+]
