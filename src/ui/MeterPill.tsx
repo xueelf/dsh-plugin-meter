@@ -1,4 +1,4 @@
-import { useDismissOnOutsidePointer } from '@deepseek-ai/dsh-client-ui-primitives';
+import { useDismissOnOutsidePointer } from '@deepseek-ai/dsh-client-ui-primitives/client';
 import {
   type ReactElement,
   Fragment,

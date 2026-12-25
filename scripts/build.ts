@@ -28,7 +28,7 @@ await build({
 await build({
   entrypoints: ['src/client.ts'],
   external: [
-    '@deepseek-ai/dsh-client-ui-primitives',
+    '@deepseek-ai/dsh-client-ui-primitives/client',
     'react',
     'react/jsx-runtime',
     'react-dom',
